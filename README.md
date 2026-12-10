@@ -56,7 +56,7 @@ const status = CodingScheme.checkVersion({
 The current library version constants are:
 
 -   **`CodingSchemeVersionMajor`**: `3`
--   **`CodingSchemeVersionMinor`**: `5`
+-   **`CodingSchemeVersionMinor`**: `6`
 
 ### Partial credit with empty source responses (3.5)
 
@@ -67,8 +67,11 @@ through `sourceParameters.processing`:
   sources, including displayed checkbox defaults such as `false`.
 - `TAKE_EMPTY_AS_ZERO_IF_PARTIAL`: replace contributions from `INVALID` sources
   whose value is exactly `null`, `""` or `[]`. Neither `false` nor `0` is empty.
+- `TAKE_NOT_REACHED_AS_ZERO_IF_PARTIAL` (3.6) replaces contributions from
+  `NOT_REACHED` sources. A source already aggregated as `PARTLY_DISPLAYED`
+  keeps its existing treatment.
 
-Both options are disabled by default. Replacement requires at least one source
+Each option is independently disabled by default. Replacement requires at least one source
 with status `CODING_COMPLETE`. Pending codings are never replaced and yield
 `DERIVE_PENDING` when all other sources are coded or explicitly allowed partials.
 Otherwise the existing status and error precedence applies. With no coded or

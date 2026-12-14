@@ -71,12 +71,22 @@ through `sourceParameters.processing`:
   `NOT_REACHED` sources. A source already aggregated as `PARTLY_DISPLAYED`
   keeps its existing treatment.
 
-Each option is independently disabled by default. Replacement requires at least one source
-with status `CODING_COMPLETE`. Pending codings are never replaced and yield
-`DERIVE_PENDING` when all other sources are coded or explicitly allowed partials.
-Otherwise the existing status and error precedence applies. With no coded or
-pending source, the existing aggregation is preserved, including mixtures of
-`DISPLAYED` and empty `INVALID`: there is no automatic zero score or `x_x`.
+Each option is independently disabled by default. With at least one
+`CODING_COMPLETE` source, all selected replacements apply. For `CONCAT_CODE`
+only, a source with status `INTENDED_INCOMPLETE` and a code (including `0`)
+also enables the selected replacements for `DISPLAYED` and empty `INVALID`
+sources. Sums and replacements for `NOT_REACHED` still require a
+`CODING_COMPLETE` source.
+
+The derived variable evaluates the resulting text with its own rules. For
+example, if no automatic rule matches `0_x`, a manual fallback yields
+`CODING_INCOMPLETE`. An intentionally incomplete fallback yields
+`INTENDED_INCOMPLETE`. The source's status is not inherited.
+
+Pending codings are never replaced and yield `DERIVE_PENDING` when all other
+sources are coded or explicitly allowed partials. Otherwise the existing
+status and error precedence applies. Displayed and empty invalid sources
+alone never produce a zero score or `x_x`.
 
 Replacement happens only inside this derivation; original source status, value,
 code and score remain unchanged. The replacement contribution is score `0` for

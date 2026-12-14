@@ -58,7 +58,7 @@
               },
               "processing": {
                 "type": "array",
-                "description": "Options to change value or status. TAKE_DISPLAYED_AS_ZERO_IF_PARTIAL, TAKE_EMPTY_AS_ZERO_IF_PARTIAL and TAKE_NOT_REACHED_AS_ZERO_IF_PARTIAL are opt-in options for SUM_SCORE, SUM_CODE and CONCAT_CODE. They replace DISPLAYED sources, empty INVALID sources (null, empty string, empty array) or NOT_REACHED sources, respectively, only within a derivation with at least one regularly coded source. Contributions are 0 for sums and x for concatenation. Pending sources remain pending; fully unprocessed or invalid sources alone do not trigger a calculation. Original source responses remain unchanged.",
+                "description": "Options to change value or status. TAKE_DISPLAYED_AS_ZERO_IF_PARTIAL, TAKE_EMPTY_AS_ZERO_IF_PARTIAL and TAKE_NOT_REACHED_AS_ZERO_IF_PARTIAL optionally replace DISPLAYED, empty INVALID (null, empty string, empty array) and NOT_REACHED contributions, respectively. SUM_SCORE and SUM_CODE use 0. CONCAT_CODE uses x. Replacements require a CODING_COMPLETE source, except that CONCAT_CODE also accepts an INTENDED_INCOMPLETE source with a code (including 0) for DISPLAYED and empty INVALID replacements. The derived variable's rules determine its status. Pending codings stay pending. Original source responses remain unchanged.",
                 "items": {
                   "type": "string",
                   "enum": [
